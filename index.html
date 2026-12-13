@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="description" content="Discover the best AI tools for work, creativity, and building. Search a curated directory of AI apps." />
+  <title>Neural — Discover your next AI tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#home" aria-label="Neural home"><span class="brand-mark">✳</span> neural<span class="brand-period">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#directory" data-filter-link="all">Explore</a><a href="#categories">Categories</a><a href="#directory" data-filter-link="Recently viewed">Recent</a><a href="#directory" data-filter-link="Favorites">Favorites <span class="nav-count" id="favorite-count">0</span></a></nav>
+    <div class="nav-actions"><button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">◐</button><a class="submit-link" href="mailto:hello@neural.tools?subject=Submit%20an%20AI%20tool">Submit a tool <span>↗</span></a><button class="menu-button" id="menu-button" aria-label="Open menu">☰</button></div>
+  </header>
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE AI TOOL DIRECTORY <span class="eyebrow-line"></span> 2026</div>
+        <h1>Find your next<br><span class="gradient-text">AI superpower.</span></h1>
+        <p class="hero-sub">The tools shaping what’s next. Curated for curious minds, creators, and builders.</p>
+        <form class="search-box" id="hero-search"><span class="search-icon">⌕</span><input id="hero-query" type="search" placeholder="Search curated AI tools..." autocomplete="off" aria-label="Search AI tools"><kbd>⌘ K</kbd><button type="submit" aria-label="Search">→</button></form>
+        <div class="quick-tags"><span>Trending:</span><button data-query="image">Image generation</button><button data-query="writing">Writing</button><button data-query="code">Coding</button></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract glowing AI orb illustration"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orb"><div class="orb-core"></div><span class="orb-star">✳</span></div><div class="float-card card-top"><span class="mini-icon violet">✦</span><span><b>Creative AI</b><small>Make something new</small></span><i>↗</i></div><div class="float-card card-bottom"><span class="mini-icon red">⌘</span><span><b>Build faster</b><small>Tools for your workflow</small></span><span class="live-dot"></span></div><div class="art-caption">A universe of possibilities <span>✦</span></div></div>
+    </section>
+    <section class="stats wrap"><div><b>20<span>+</span></b><small>CURATED AI TOOLS</small></div><i></i><div><b>8</b><small>USEFUL CATEGORIES</small></div><i></i><div><b>Curated</b><small>FOR REAL WORKFLOWS</small></div><div class="stats-note"><span class="status-dot"></span> Hand-picked. Human-curated.</div></section>
+    <section class="featured wrap" aria-labelledby="featured-title"><div class="section-heading"><div><div class="eyebrow small-eyebrow">EDITOR’S PICKS <span class="heading-dash"></span></div><h2 id="featured-title">Tools worth knowing<span class="violet-dot">.</span></h2></div><a href="#directory" class="text-link">Explore all tools <span>↗</span></a></div>
+      <div class="featured-grid" id="featured-grid"></div>
+    </section>
+    <section class="category-section wrap" id="categories"><div class="section-heading"><div><div class="eyebrow small-eyebrow">FIND YOUR FLOW <span class="heading-dash"></span></div><h2>Explore by category<span class="violet-dot">.</span></h2></div><p class="section-note">A great tool changes everything.<br>Start with what you want to make.</p></div><div class="category-grid" id="category-grid"></div></section>
+    <section class="directory wrap" id="directory"><div class="section-heading directory-heading"><div><div class="eyebrow small-eyebrow">THE DIRECTORY <span class="heading-dash"></span></div><h2>Find your next favorite<span class="violet-dot">.</span></h2></div><span class="tool-total" id="tool-total"></span></div>
+      <div class="directory-controls"><div class="directory-search"><span>⌕</span><input id="directory-query" type="search" placeholder="Search tools..." aria-label="Search tools"></div><label class="select-wrap"><span class="sr-only">Filter by category</span><select id="category-filter"><option value="all">All categories</option></select><span>⌄</span></label><label class="select-wrap"><span class="sr-only">Filter by pricing</span><select id="pricing-filter"><option value="all">Any pricing</option><option value="Free">Free</option><option value="Paid">Paid</option></select><span>⌄</span></label><button class="reset-button" id="reset-filters">Reset <span>↺</span></button></div>
+      <div class="filter-pills" id="filter-pills"></div><div class="tool-grid" id="tool-grid"></div><div class="empty-state" id="empty-state" hidden><span>✳</span><h3>No tools found</h3><p>Try another search or clear your filters.</p><button class="button-secondary" id="empty-reset">Clear filters</button></div>
+    </section>
+    <section class="newsletter wrap"><div class="newsletter-glow"></div><div class="newsletter-icon">✳</div><div class="newsletter-copy"><div class="eyebrow small-eyebrow">THE SIGNAL, NOT THE NOISE</div><h2>Stay ahead of the curve.</h2><p>One thoughtful email. The best new AI tools, once a week.</p></div><form id="newsletter-form" class="newsletter-form"><label class="sr-only" for="email">Your email address</label><input type="email" id="email" placeholder="you@example.com" required><button type="submit">Get the signal <span>→</span></button></form><div class="newsletter-success" id="newsletter-success" hidden>✓ You’re on the list. Thanks for subscribing.</div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">✳</span> neural<span class="brand-period">.</span></a><span>Made for the curious. © 2026 Neural Directory</span><div><a href="mailto:hello@neural.tools">Contact</a><a href="#directory">Browse tools</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
