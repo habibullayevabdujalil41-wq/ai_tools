@@ -126,10 +126,54 @@ function renderPills() {
   }).join('');
 }
 
+function normalizeSearchText(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function editDistance(left, right) {
+  let previousPrevious;
+  let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+
+  for (let i = 1; i <= left.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= right.length; j++) {
+      current[j] = Math.min(
+        current[j - 1] + 1,
+        previous[j] + 1,
+        previous[j - 1] + (left[i - 1] === right[j - 1] ? 0 : 1)
+      );
+      if (i > 1 && j > 1 && left[i - 1] === right[j - 2] && left[i - 2] === right[j - 1]) {
+        current[j] = Math.min(current[j], previousPrevious[j - 2] + 1);
+      }
+    }
+    previousPrevious = previous;
+    previous = current;
+  }
+
+  return previous[right.length];
+}
+
+function matchesSearchWithTypo(query, tool) {
+  const queryWords = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+  if (!queryWords.length) return false;
+
+  const searchableWords = normalizeSearchText(`${tool.name} ${tool.category}`).split(/\s+/);
+  return queryWords.every(queryWord => {
+    if (queryWord.length < 4) return false;
+    const maxDistance = queryWord.length >= 8 ? 2 : 1;
+    return searchableWords.some(word =>
+      Math.abs(word.length - queryWord.length) <= maxDistance &&
+      editDistance(queryWord, word) <= maxDistance
+    );
+  });
+}
+
 function getFilteredTools() {
   const query = elements.query.value.trim().toLowerCase();
   return tools.filter(tool => {
-    const matchesText = !query || [tool.name, tool.category, tool.description, tool.pricing].some(value => value.toLowerCase().includes(query));
+    const matchesText = !query ||
+      [tool.name, tool.category, tool.description, tool.pricing].some(value => value.toLowerCase().includes(query)) ||
+      matchesSearchWithTypo(query, tool);
     const matchesCategory = elements.category.value === 'all' || tool.category === elements.category.value;
     const matchesPricing = elements.pricing.value === 'all' || tool.pricing === elements.pricing.value;
     const matchesView = activeView === 'all' ||
